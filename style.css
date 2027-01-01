@@ -127,3 +127,46 @@ body{overflow-x:clip}
 #grid button.pending::after,#cover.pending::before,#viewer.pending::after{animation:waitHeart .8s ease-in-out infinite alternate}
 @keyframes waitHeart{from{opacity:.35}to{opacity:1}}
 }
+#letter .read,#giftLink{display:inline-flex;vertical-align:middle}
+#giftLink{align-items:center;margin-left:14px;height:46px;padding:0 20px;color:var(--red);border:1px solid #c99589;border-radius:28px}
+#giftLink:hover{background:#fff8ee;transform:translateY(-2px)}
+body:has(#giftPage:not([hidden])){overflow:hidden}
+#giftPage{position:fixed;inset:0;z-index:10;overflow:auto;background:radial-gradient(ellipse at center,#ffe7df,transparent 70%),var(--paper);text-align:center}
+.giftBar{display:flex;justify-content:space-between;padding:18px 5%;font-size:14px;color:var(--red)}
+.giftBar button{padding:7px}
+.giftBody{min-height:calc(100dvh - 83px);display:flex;flex-direction:column;justify-content:center;align-items:center;padding-bottom:24px}
+.giftBody h2{color:var(--red);font-size:clamp(23px,4vh,36px);margin:10px 0 22px}
+#mosaic{width:min(94vw,70vh,760px);width:min(94vw,70dvh,760px);aspect-ratio:12/11;position:relative}
+#mosaic button{position:absolute;width:8.33333%;height:9.09091%;border:clamp(1px,.18vh,2px) solid #fffaf4;border-radius:9%;background-image:var(--sheet);background-size:1000% 900%;box-shadow:0 2px 6px #58271224;transition:scale .22s}
+#mosaic button:hover,#mosaic button:focus-visible{scale:1.55;z-index:2}
+#giftStatus,#retryGift{margin-top:18px;color:var(--red);font:17px KaiTi,var(--serif)}
+@media(prefers-reduced-motion:no-preference){
+#mosaic button{animation:arrive .65s cubic-bezier(.2,.8,.25,1) var(--at) backwards}
+@keyframes arrive{from{opacity:0;transform:translateY(145%) scale(.6) rotate(-12deg)}to{opacity:1;transform:none}}
+#giftStatus.finished{animation:arrive .7s ease 4.65s backwards}
+}
+/* Surprise page: keep the complete heart within the visible viewport. */
+#giftPage{--screen:100vh;--safe:calc(env(safe-area-inset-top,0px) + env(safe-area-inset-bottom,0px));height:var(--screen);padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);overflow-x:hidden;overscroll-behavior:contain}
+@supports(height:100dvh){#giftPage{--screen:100dvh}}
+.giftBar{max-width:1220px;margin:auto;padding:8px 3%;height:60px}
+.giftBar button{min-height:44px;padding:0 12px}
+.giftBody{min-height:calc(var(--screen) - var(--safe) - 60px);padding:8px 0 24px}
+#mosaic{flex:none;width:min(94%,max(242px,calc((var(--screen) - var(--safe) - 226px)*1.09)),900px)}
+@media(max-width:600px){
+.giftBody{padding:10px 0 32px}
+.giftBody h2{font-size:clamp(21px,6.6vw,29px);margin:12px 0 clamp(16px,4vh,40px)}
+#giftStatus{font-size:clamp(14px,4vw,17px);margin-top:clamp(14px,4vh,40px)}
+#mosaic button{border-width:.6px}
+#letter .read,#giftLink{height:44px;padding:0 14px;font-size:14px}
+#giftLink{margin-left:8px}
+}
+@media(orientation:landscape) and (max-height:600px){
+.giftBar{height:46px;padding:1px 3%}
+.giftBody{min-height:calc(var(--screen) - var(--safe) - 46px);padding:4px 3% 12px;display:grid;grid-template-columns:42% 58%;grid-template-rows:1fr auto 1fr;justify-items:center}
+.giftBody small{grid-area:1/1;align-self:end;font-size:10px}
+.giftBody h2{grid-area:2/1;font-size:clamp(16px,3vw,27px);margin:12px 0}
+#giftStatus{grid-area:3/1;align-self:start;margin:0;font-size:clamp(12px,1.9vw,16px)}
+#mosaic{grid-area:1/2/4/3;width:min(96%,calc((var(--screen) - var(--safe) - 66px)*1.09))}
+#retryGift{grid-area:1/2/4/3;z-index:1}
+}
+@media(hover:none){#mosaic button:hover{scale:1}}

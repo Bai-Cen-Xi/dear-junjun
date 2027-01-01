@@ -260,3 +260,82 @@ playSong(false)
 
 
 
+
+const gift=$('#giftPage'), mosaic=$('#mosaic'), statusLine=$('#giftStatus')
+const sheet=$('#sheet').content.querySelector('img')
+let ready=false, loading=false, fromAlbum=false
+function buildHeart(){
+  const heartPhotos=photos.map((_,i)=>photos[(i*23+6)%photos.length])
+  const rows=[6,10,12,11,11,11,8,6,4,3,1]
+  const target=rows.slice(6).reduce((sum,n)=>sum+n,0)+3
+  const source=heartPhotos.indexOf(44)
+  heartPhotos[source]=heartPhotos[target]
+  heartPhotos[target]=heartPhotos[49]
+  heartPhotos[49]=44
+  const tiles=document.createDocumentFragment()
+  let pos=0
+  for(let row=rows.length-1;row>=0;row--){
+    const count=rows[row], gap=row===0?3:row===1?1:0
+    for(let col=0;col<count;col++){
+      const index=pos++, id=heartPhotos[index], tile=document.createElement('button')
+      const x=(12-count-gap)/2+col+(col>=count/2?gap:0)
+      tile.style.left=x*100/12+'%'
+      tile.style.top=row*100/11+'%'
+      tile.style.backgroundPosition=(id%10)*100/9+'% '+Math.floor(id/10)*100/8+'%'
+      tile.style.setProperty('--at',(index*43+(10-row)*90)+'ms')
+      tile.setAttribute('aria-label','查看照片 '+(index+1))
+      tile.onclick=()=>{current=heartPhotos;openPhoto(index)}
+      tiles.append(tile)
+    }
+  }
+  mosaic.replaceChildren(tiles)
+  statusLine.textContent='83 张照片，都是我喜欢的你。'
+  statusLine.classList.remove('finished')
+  void statusLine.offsetWidth
+  statusLine.classList.add('finished')
+  $('#replay').disabled=false
+}
+async function loadGift(){
+  if(ready)return buildHeart()
+  if(loading)return
+  loading=true
+  $('#retryGift').hidden=true
+  statusLine.textContent='正在拼好这颗心…'
+  const img=new Image()
+  img.src=sheet.getAttribute('src')
+  try{
+    await img.decode()
+    mosaic.style.setProperty('--sheet','url("'+img.src+'")')
+    ready=true
+    if(!gift.hidden)buildHeart()
+  }catch{
+    statusLine.textContent='照片没加载出来，再试一次吧。'
+    $('#retryGift').hidden=false
+  }finally{loading=false}
+}
+function routeGift(){
+  const open=location.hash==='#surprise'
+  if(!open && gift.hidden)return
+  if(viewer.open)viewer.close()
+  gift.hidden=!open
+  for(const el of all('header,main,footer'))el.inert=open
+  if(open){
+    gift.scrollTop=0
+    $('#leaveGift').focus({preventScroll:true})
+    loadGift()
+  }else{
+    mosaic.replaceChildren()
+    $('#giftLink').focus({preventScroll:true})
+    fromAlbum=false
+  }
+}
+$('#giftLink').onclick=()=>{fromAlbum=true}
+$('#leaveGift').onclick=()=>{if(fromAlbum)history.back();else location.replace('#album')}
+$('#replay').onclick=buildHeart
+$('#retryGift').onclick=loadGift
+addEventListener('hashchange',routeGift)
+routeGift()
+
+
+
+

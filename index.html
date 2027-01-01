@@ -36,8 +36,18 @@
 <small>THE PHOTO ALBUM</small><h2>时光相册 <sup>83</sup></h2>
 <div id="tabs"></div><div id="grid"></div><div id="more"><button hidden></button></div><div id="notice" role="status" hidden></div>
 </section>
-<section id="letter"><small>A LETTER TO YOU</small><h2>还有些话，想单独写给你。</h2><button class="primary read"><svg viewBox="0 0 24 24"><use href="#mail"/></svg>拆开信封</button></section>
+<section id="letter"><small>A LETTER TO YOU</small><h2>还有些话，想单独写给你。</h2><button class="primary read"><svg viewBox="0 0 24 24"><use href="#mail"/></svg>拆开信封</button><a id="giftLink" href="#surprise">♡　小惊喜</a></section>
 </main>
+<section id="giftPage" hidden aria-label="小惊喜">
+<div class="giftBar"><button id="leaveGift">← 回到相册</button><button id="replay" disabled>↻ 再看一次</button></div>
+<div class="giftBody">
+<small>JUST FOR YOU</small>
+<h2>俞畅君，我喜欢你。</h2>
+<div id="mosaic" aria-label="83 张照片组成的心"></div>
+<div id="giftStatus" role="status">正在拼好这颗心…</div>
+<button id="retryGift" hidden>重新加载</button>
+</div></section>
+<template id="sheet"><img src="heart.jpg" alt=""></template>
 <footer><a class="songLink" href="https://music.apple.com/us/album/1350216479?i=1350216956" target="_blank" rel="noopener noreferrer">鹿晗 · 致爱 (Your Song)　在 Apple Music 收听 ↗</a><a href="#top">Dear Junjun　 ·　 回到开头 ↑</a></footer>
 <dialog id="viewer" aria-label="照片预览"><button class="close" aria-label="关闭">×</button><img alt=""><div class="controls"><button aria-label="上一张">←</button><output></output><button aria-label="下一张">→</button></div></dialog>
 <dialog id="note" aria-label="给君君的一封信"><button class="close" aria-label="关闭">×</button>
@@ -49,6 +59,7 @@
 </dialog>
 <script src="app.js"></script>
 </body></html>
+
 
 
 
