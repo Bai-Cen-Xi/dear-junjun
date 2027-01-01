@@ -93,8 +93,20 @@ function carousel(root, image, items) {
     if(root==='.stage' && n!==index)turnPage(n>index)
     const direction=n>index?1:-1
     index = (n+list.length)%list.length
+    const box=root==='#viewer'?viewer:$('#cover')
+    box.classList.remove('failed')
+    box.classList.add('pending')
+    image.onload=image.onerror=()=>{
+      box.classList.remove('pending')
+      box.classList.toggle('failed',!image.naturalWidth)
+      if(!image.naturalWidth || navigator.connection?.saveData || location.protocol==='file:')return
+      const next=new Image()
+      next.fetchPriority='low'
+      next.src=path(list[(index+1)%list.length])
+    }
     if(root==='#viewer')changePreview(image,path(list[index]),direction)
     else image.src = path(list[index])
+    if(image.complete && image.naturalWidth)image.onload()
     image.alt = '君君的相册 · '+(index+1)
     $(root+' output').textContent = pad(index+1)+' / '+pad(list.length)
   }
@@ -115,28 +127,58 @@ $('#cover').onclick=()=>{
   openPhoto(photos.findIndex(n=>$('#cover img').getAttribute('src')===path(n)))
 }
 let selected = photos
-const left = Vue.ref(0)
+const more=$('#more button')
+more.onclick=appendPhotos
+let noticeTimer
+function notifyUser(text){
+  const el=$('#notice')
+  el.textContent=text
+  el.hidden=false
+  clearTimeout(noticeTimer)
+  noticeTimer=setTimeout(()=>el.hidden=true,4000)
+}
+function watchImage(img,box){
+  function done(){
+    box.classList.remove('pending')
+    box.classList.toggle('failed',!img.naturalWidth)
+  }
+  img.onload=img.onerror=done
+  box.classList.add('pending')
+  if(img.hasAttribute('src') && img.complete)done()
+}
+const lazy='IntersectionObserver' in window ? new IntersectionObserver(entries=>{
+  for(const entry of entries)if(entry.isIntersecting){
+    const img=entry.target
+    lazy.unobserve(img)
+    img.src=path(+img.dataset.photo)
+  }
+},{rootMargin:'220px 0px'}) : null
 function appendPhotos(){
   selected.slice(visible,visible+12).forEach(n=>{
     const btn=document.createElement('button'), img=new Image()
     const pos=visible++
-    img.loading='lazy'
-    img.src=path(n)
+    img.decoding='async'
+    img.dataset.photo=n
+    watchImage(img,btn)
+    if(lazy)lazy.observe(img)
+    else img.src=path(n)
     img.alt='查看照片 '+(pos+1)
     btn.append(img)
     btn.onclick=()=>{current=selected;openPhoto(pos)}
     grid.append(btn)
     reveal(btn,pos%4)
   })
-  left.value=selected.length-visible
+  more.hidden=visible>=selected.length
+  more.textContent='再翻一页　·　还有 '+(selected.length-visible)+' 张'
 }
-Vue.createApp({render:()=>left.value?Vue.h(ElementPlus.ElButton,{round:true,onClick:appendPhotos},()=> '再翻一页　·　还有 '+left.value+' 张'):null}).mount('#more')
+
 Object.entries({'全部':photos,...groups}).forEach(([name,list])=>{
   const btn=document.createElement('button')
   btn.textContent=name
   btn.onclick=()=>{
     selected=list
     all('#tabs button').forEach(t=>t.setAttribute('aria-selected',t===btn))
+    lazy?.disconnect()
     grid.replaceChildren()
     visible=0
     appendPhotos()
@@ -204,12 +246,13 @@ async function playSong(manual){
     if(error.name==='AbortError')return
     if(!manual && error.name==='NotAllowedError')document.addEventListener('click',resumeOnFirstClick,true)
     musicState(false,error.name!=='NotAllowedError')
-    if(manual)ElementPlus.ElMessage.warning('暂时无法播放，可通过页底的 Apple Music 链接收听。')
+    if(manual)notifyUser('暂时无法播放，可通过页底的 Apple Music 链接收听。')
   }
 }
 music.onclick=()=>{stopFirstClick();song.paused?playSong(true):song.pause()}
 musicState(false)
 playSong(false)
+
 
 
 

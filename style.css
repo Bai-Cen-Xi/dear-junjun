@@ -112,3 +112,18 @@ body{overflow-x:clip}
 
 
 #viewer .outgoing{position:absolute;top:50px;left:0;pointer-events:none}
+#more button{border:1px solid #c99589;border-radius:30px;font-size:14px;padding:12px 30px}
+#more button:hover{background:#f5e8df}
+#notice{position:fixed;top:88px;left:50%;transform:translateX(-50%);z-index:10;background:var(--ink);color:white;padding:12px 20px;border-radius:12px}
+#grid button{position:relative;aspect-ratio:4/5}
+#grid img{height:100%}
+#grid .pending img,#grid .failed img{opacity:0}
+#cover img{background:#eee3d7}
+#grid button:is(.pending,.failed)::after,#cover:is(.pending,.failed)::before,#viewer:is(.pending,.failed)::after{
+ content:'♡';position:absolute;top:46%;left:50%;transform:translate(-50%,-50%);font:28px var(--serif);color:var(--red);pointer-events:none;z-index:2;white-space:nowrap}
+#viewer:is(.pending,.failed)::after{color:white;background:#382c28b0;border-radius:30px;padding:8px 18px}
+#grid button.failed::after,#cover.failed::before,#viewer.failed::after{content:'图片加载失败';font-size:13px}
+@media(prefers-reduced-motion:no-preference){
+#grid button.pending::after,#cover.pending::before,#viewer.pending::after{animation:waitHeart .8s ease-in-out infinite alternate}
+@keyframes waitHeart{from{opacity:.35}to{opacity:1}}
+}
