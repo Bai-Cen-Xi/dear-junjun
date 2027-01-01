@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>亲爱的君君 · 一本给你的相册</title>
+<link rel="stylesheet" href="lib/ep.css">
+<link rel="stylesheet" href="style.css">
+<body id="top">
+<svg width="0" height="0" style="position:absolute"><defs>
+<path id="heart" d="M24 43C21 37 -6 15 6 6Q16 -1 24 17C31 -3 49 1 45 15Q42 26 24 43Z"/>
+<g id="mail" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="M3 6L12 13 21 6"/></g>
+</defs></svg>
+<header><div class="wrap bar">
+<a class="brand" href="#top"><svg viewBox="0 0 50 50"><use href="#heart"/></svg>Dear Junjun</a>
+<nav><a href="#top" class="active">首页</a><a href="#album">时光相册</a><a href="#letter">一封信</a></nav>
+<button id="music" aria-label="背景音乐" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 10v4m4-8v12m5-15v18m5-14v10m4-7v4"/></svg><span>播放《致爱》</span></button>
+</div></header>
+<audio id="song" preload="auto" autoplay loop src="1486386616.mp4"></audio>
+<main>
+<section class="hero wrap">
+<div class="intro">
+<small>JUST FOR YOU <i></i> 83 MOMENTS</small>
+<h1>亲爱的<em>君君<svg viewBox="0 0 200 23"><path d="M3 17Q90 -3 196 8Q105 6 49 21"/></svg></em></h1>
+<p>翻了好久的相册，还是没挑出最喜欢的一张。<br>所以，干脆把这 83 个瞬间，都送给你。</p>
+<div class="actions"><a class="primary" href="#album">翻开相册 <b>↓</b></a><button class="read"><svg viewBox="0 0 24 24"><use href="#mail"/></svg>给你的一封信</button></div>
+</div>
+<div class="stage">
+<div class="stack">
+<button id="cover"><img src="photos/52.jpg" alt="君君的照片"><span>My favorite view</span><svg viewBox="0 0 50 50"><use href="#heart"/></svg></button>
+<svg class="rays" viewBox="0 0 80 80"><path d="M12 41L20 7M30 50L60 17M41 66L73 56"/></svg>
+<svg class="loop" viewBox="0 0 160 110"><path d="M3 88C72 116 111 42 79 40C49 38 72 112 149 15M125 19L150 12 148 39"/></svg>
+</div>
+<div class="controls"><button aria-label="上一张">←</button><output></output><button aria-label="下一张">→</button></div>
+</div>
+</section>
+<section id="album" class="wrap">
+<small>THE PHOTO ALBUM</small><h2>时光相册 <sup>83</sup></h2>
+<div id="tabs"></div><div id="grid"></div><div id="more"></div>
+</section>
+<section id="letter"><small>A LETTER TO YOU</small><h2>还有些话，想单独写给你。</h2><button class="primary read"><svg viewBox="0 0 24 24"><use href="#mail"/></svg>拆开信封</button></section>
+</main>
+<footer><a class="songLink" href="https://music.apple.com/us/album/1350216479?i=1350216956" target="_blank" rel="noopener noreferrer">鹿晗 · 致爱 (Your Song)　在 Apple Music 收听 ↗</a><a href="#top">Dear Junjun　 ·　 回到开头 ↑</a></footer>
+<dialog id="viewer" aria-label="照片预览"><button class="close" aria-label="关闭">×</button><img alt=""><div class="controls"><button aria-label="上一张">←</button><output></output><button aria-label="下一张">→</button></div></dialog>
+<dialog id="note" aria-label="给君君的一封信"><button class="close" aria-label="关闭">×</button>
+<small>DEAR JUNJUN</small><h2>亲爱的君，见字如面。</h2>
+<p>我喜欢你，想和你在一起。光是打出这几个字的时候，我都有点紧张。</p>
+<p>做了这个之后我才发现，选照片对我来说是一件好难的事，因为每翻一张我都在想，这张留着，这张也得留着，这张好看，这张也好看。其实我知道，好看的其实是你</p>
+<p>我们不在同一座城市。我只能隔着屏幕看你笑，可有时候，看着看着，我也笑了。等手机屏幕暗下来，才发现自己还在笑。</p>
+<p>这次想把屏幕这边的心事，也寄到你那边去。</p><strong>俞畅君，我喜欢你。 ♡</strong>
+</dialog>
+<script src="lib/v.js"></script><script src="lib/ep.js"></script><script src="app.js"></script>
+</body></html>
+
+
+
+
