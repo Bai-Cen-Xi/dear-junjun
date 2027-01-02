@@ -1,6 +1,7 @@
-﻿const $ = s => document.querySelector(s)
+const $ = s => document.querySelector(s)
 const all = s => [...document.querySelectorAll(s)]
 const path = n => 'photos/'+n+'.jpg'
+const thumb = n => 'thumbs/'+n+'.jpg'
 const pad = n => String(n).padStart(2,'0')
 const covers = [52,27,1,29,36,48]
 const groups = {
@@ -102,10 +103,13 @@ function carousel(root, image, items) {
       if(!image.naturalWidth || navigator.connection?.saveData || location.protocol==='file:')return
       const next=new Image()
       next.fetchPriority='low'
-      next.src=path(list[(index+1)%list.length])
+      next.src=thumb(list[(index+1)%list.length])
     }
     if(root==='#viewer')changePreview(image,path(list[index]),direction)
-    else image.src = path(list[index])
+    else {
+      image.dataset.photo=list[index]
+      image.src=thumb(list[index])
+    }
     if(image.complete && image.naturalWidth)image.onload()
     image.alt = '君君的相册 · '+(index+1)
     $(root+' output').textContent = pad(index+1)+' / '+pad(list.length)
@@ -124,7 +128,7 @@ cover(0)
 function openPhoto(n){preview(n);viewer.showModal()}
 $('#cover').onclick=()=>{
   current=photos
-  openPhoto(photos.findIndex(n=>$('#cover img').getAttribute('src')===path(n)))
+  openPhoto(photos.indexOf(+document.querySelector("#cover img").dataset.photo))
 }
 let selected = photos
 const more=$('#more button')
@@ -150,7 +154,7 @@ const lazy='IntersectionObserver' in window ? new IntersectionObserver(entries=>
   for(const entry of entries)if(entry.isIntersecting){
     const img=entry.target
     lazy.unobserve(img)
-    img.src=path(+img.dataset.photo)
+    img.src=thumb(+img.dataset.photo)
   }
 },{rootMargin:'220px 0px'}) : null
 function appendPhotos(){
@@ -161,7 +165,7 @@ function appendPhotos(){
     img.dataset.photo=n
     watchImage(img,btn)
     if(lazy)lazy.observe(img)
-    else img.src=path(n)
+    else img.src=thumb(n)
     img.alt='查看照片 '+(pos+1)
     btn.append(img)
     btn.onclick=()=>{current=selected;openPhoto(pos)}
@@ -335,6 +339,8 @@ $('#replay').onclick=buildHeart
 $('#retryGift').onclick=loadGift
 addEventListener('hashchange',routeGift)
 routeGift()
+
+
 
 
 
